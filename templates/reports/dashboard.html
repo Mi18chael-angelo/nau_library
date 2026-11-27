@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h2>Reports Dashboard</h2>
+
+<div class="row g-3 my-3">
+  <div class="col-md-3">
+    <div class="card p-3"><small>Registered users</small><h3>{{ total_users }}</h3></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3"><small>Books borrowed now</small><h3>{{ borrowed_count }}</h3></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3"><small>Fines collected</small><h3>₦{{ fines_collected }}</h3></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3"><small>Total loans ever</small><h3>{{ total_loans }}</h3></div>
+  </div>
+</div>
+
+<h4>Overdue books</h4>
+<table class="table">
+  <tr><th>Student</th><th>Book</th><th>Due date</th></tr>
+  {% for b in overdue_list %}
+  <tr><td>{{ b.user }}</td><td>{{ b.book.title }}</td><td>{{ b.due_date }}</td></tr>
+  {% empty %}
+  <tr><td colspan="3">No overdue books.</td></tr>
+  {% endfor %}
+</table>
+
+<h4>Most borrowed books</h4>
+<ol>
+  {% for b in top_books %}
+  <li>{{ b.title }} ({{ b.n }} loans)</li>
+  {% endfor %}
+</ol>
+{% endblock %}
